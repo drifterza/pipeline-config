@@ -2,8 +2,8 @@ resources:
   repositories:
     - repository: platform
       type: git
-      # Same Azure DevOps project as this repository. Qualify as <project>/pipeline-poc for another project.
-      name: pipeline-poc
+      # Same Azure DevOps project (AXA UK Contact Centre) as this repository.
+      name: infrastructure
       ref: refs/tags/v0.1.0
 
 trigger:
