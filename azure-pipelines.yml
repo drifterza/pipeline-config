@@ -4,7 +4,7 @@ resources:
       type: git
       # Same Azure DevOps project (AXA UK Contact Centre) as this repository.
       name: infrastructure
-      ref: refs/tags/v0.1.0
+      ref: refs/tags/v0.2.1
 
 trigger:
   branches:
@@ -25,5 +25,7 @@ schedules:
 extends:
   template: pipelines/config-pipeline.yml@platform
   parameters:
-    # Keep false until dev import acceptance completes and every imported stack has an empty normal plan.
-    enableApply: false
+    # Keep each environment false until its import acceptance completes and every imported stack has an empty normal plan.
+    enableApplyDev: false
+    enableApplyTest: false
+    enableApplyProd: false

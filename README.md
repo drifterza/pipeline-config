@@ -15,7 +15,7 @@ config/
       routing-skills/*.yaml
       routing-wrapupcodes/*.yaml
       data-tables/*.yaml
-    <division-or-shared>/
+    <division>/
       routing-queues/*.yaml
       routing-skills/*.yaml
       routing-wrapupcodes/*.yaml
@@ -34,14 +34,14 @@ flows/
 azure-pipelines.yml
 ```
 
-Current enabled environment is `dev` only. `test` and `prod` directories are reserved for later rollout.
+Environments `dev`, `test` and `prod` map to the Genesys Cloud dev, test and prod orgs. Changes under `config/<env>/` only affect that environment. Shared `flows/` changes affect every environment whose flow metadata references them, and an `azure-pipelines.yml` change plans every stack.
 
 ## How to make a change
 
-1. Create a branch and edit or add YAML files under `config/dev/`.
+1. Create a branch and edit or add YAML files under `config/<env>/` (`dev`, `test` or `prod`).
 2. Use one YAML file per object. The filename without `.yaml` is the stable object slug.
 3. Open a pull request. The pipeline validates the changed YAML, runs Archy validation on changed flow YAML when available, and posts a redacted plan for each affected stack.
-4. Ask a configuration owner to review the pull request. Plan and apply only run for stacks that changed.
+4. Ask a configuration owner to review the pull request.
 5. Merge to `main` after approval. The pipeline applies the affected stacks when apply is enabled and verifies each stack finishes with an empty plan.
 6. For data table rows, use the separate manual row pull or publish pipeline. Never put row snapshots in Git except sanitised non-prod seed files under `data/`.
 
@@ -55,7 +55,7 @@ Removing an object can plan a delete. Divisions, roles, data table schemas, data
 - Data table schemas belong under `data-tables/` and must include a property named `key` of type `string`. Properties are additive and cannot be removed from a schema once added.
 - Architect flow YAML lives once under `flows/<division>/<flow-slug>/flow.yaml`. Environment names and substitutions belong in `config/<env>/<division>/flows/<flow-slug>.yaml`.
 - Queue names are derived from `queue_name_prefix` in `config/<env>/settings.yaml` plus the queue `queue` value. Substitution values that match a queue slug resolve to the derived queue name, and values that match a data table slug resolve to the configured table name.
-- Use `division: home` or a division name. Do not use a division ID.
+- Use `division: home` or a division name.
 
 ## Examples
 
