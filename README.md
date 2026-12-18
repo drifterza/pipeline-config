@@ -1,6 +1,6 @@
 # Genesys Cloud Configuration
 
-This repository holds the Genesys Cloud configuration for the UK contact centre. Support and configuration owners edit YAML files here. The platform pipeline validates pull requests, plans the affected stacks and applies changes after approval and merge.
+This repository (`genesyscloud-config-scripts`) holds the Genesys Cloud configuration for the UK contact centre. Support and configuration owners edit YAML files here. The platform pipeline validates pull requests, plans the affected stacks and applies changes after approval and merge.
 
 ## Repository layout
 
