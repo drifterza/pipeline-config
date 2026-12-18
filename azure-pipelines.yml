@@ -25,5 +25,7 @@ schedules:
 extends:
   template: pipelines/config-pipeline.yml@platform
   parameters:
-    # Keep false until dev import acceptance completes and every imported stack has an empty normal plan.
-    enableApply: false
+    # Keep each environment false until its import acceptance completes and every imported stack has an empty normal plan.
+    enableApplyDev: false
+    enableApplyTest: false
+    enableApplyProd: false
