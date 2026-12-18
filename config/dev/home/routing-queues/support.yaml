@@ -1,0 +1,6 @@
+queue: support
+division: home
+description: Example routing queue managed by Terraform (dev).
+media_settings:
+  call:
+    alerting_timeout_sec: 15

@@ -1,0 +1,10 @@
+name: Leeds Contact Centre
+notes: Example location managed by Terraform (dev).
+address:
+  street1: 1 Example Way
+  city: Leeds
+  country: GB
+  zip_code: LS1 1AA
+emergency_number:
+  number: "+441134960000"
+  type: default
