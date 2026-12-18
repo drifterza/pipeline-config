@@ -1,11 +1,27 @@
-# Placeholder pipeline for the configuration repository.
-# The platform template resource and pinned platform tag are added during implementation Task 5.
-trigger: none
+resources:
+  repositories:
+    - repository: platform
+      type: github
+      name: drifterza/pipeline-poc
+      endpoint: github
+      ref: refs/tags/v0.1.0
+
+trigger:
+  branches:
+    include:
+      - main
+
 pr: none
 
-pool:
-  name: Azure Private Non-Prod
+schedules:
+  - cron: '0 6 * * *'
+    displayName: 'Nightly drift check'
+    branches:
+      include:
+        - main
+    always: true
 
-steps:
-  - script: echo "Config pipeline placeholder. Platform template wiring is pending."
-    displayName: Config pipeline placeholder
+extends:
+  template: pipelines/config-pipeline.yml@platform
+  parameters:
+    enableApply: false
