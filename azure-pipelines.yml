@@ -11,7 +11,10 @@ trigger:
     include:
       - main
 
-pr: none
+pr:
+  branches:
+    include:
+      - main
 
 schedules:
   - cron: '0 6 * * *'
@@ -24,4 +27,5 @@ schedules:
 extends:
   template: pipelines/config-pipeline.yml@platform
   parameters:
+    # Keep false until dev import acceptance completes and every imported stack has an empty normal plan.
     enableApply: false
