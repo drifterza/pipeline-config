@@ -1,0 +1,11 @@
+# Placeholder pipeline for the configuration repository.
+# The platform template resource and pinned platform tag are added during implementation Task 5.
+trigger: none
+pr: none
+
+pool:
+  name: Azure Private Non-Prod
+
+steps:
+  - script: echo "Config pipeline placeholder. Platform template wiring is pending."
+    displayName: Config pipeline placeholder
