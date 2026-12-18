@@ -34,7 +34,7 @@ flows/
 azure-pipelines.yml
 ```
 
-Environments `dev`, `test` and `prod` map to the Genesys Cloud dev, test and prod orgs. Each environment only plans and applies stacks changed under its own `config/<env>/` directory.
+Environments `dev`, `test` and `prod` map to the Genesys Cloud dev, test and prod orgs. Changes under `config/<env>/` only affect that environment. Shared `flows/` changes affect every environment whose flow metadata references them, and an `azure-pipelines.yml` change plans every stack.
 
 ## How to make a change
 
