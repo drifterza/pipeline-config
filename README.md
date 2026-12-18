@@ -34,11 +34,11 @@ flows/
 azure-pipelines.yml
 ```
 
-Current enabled environment is `dev` only. `test` and `prod` directories are reserved for later rollout.
+Environments `dev`, `test` and `prod` map to the Genesys Cloud dev, test and prod orgs. Each environment only plans and applies stacks changed under its own `config/<env>/` directory. Apply remains disabled per environment until the platform team enables it after import acceptance and approvals are configured.
 
 ## How to make a change
 
-1. Create a branch and edit or add YAML files under `config/dev/`.
+1. Create a branch and edit or add YAML files under `config/<env>/` (`dev`, `test` or `prod`).
 2. Use one YAML file per object. The filename without `.yaml` is the stable object slug.
 3. Open a pull request. The pipeline validates the changed YAML, runs Archy validation on changed flow YAML when available, and posts a redacted plan for each affected stack.
 4. Ask a configuration owner to review the pull request. Plan and apply only run for stacks that changed.
