@@ -1,9 +1,9 @@
 resources:
   repositories:
     - repository: platform
-      type: github
-      name: drifterza/pipeline-poc
-      endpoint: github
+      type: git
+      # Same Azure DevOps project as this repository. Qualify as <project>/pipeline-poc for another project.
+      name: pipeline-poc
       ref: refs/tags/v0.1.0
 
 trigger:
@@ -11,10 +11,8 @@ trigger:
     include:
       - main
 
-pr:
-  branches:
-    include:
-      - main
+# Azure Repos validates pull requests through a Build Validation branch policy on main.
+pr: none
 
 schedules:
   - cron: '0 6 * * *'
