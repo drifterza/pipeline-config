@@ -1,6 +1,6 @@
 # Genesys Cloud Configuration
 
-This repository (`genesyscloud-config-scripts`) holds the Genesys Cloud configuration for the UK contact centre. Support and configuration owners edit YAML files here. The platform pipeline validates pull requests, plans the affected stacks and applies changes after approval and merge.
+This repository holds the Genesys Cloud configuration for the UK contact centre. Support and configuration owners edit the YAML files here. The platform pipeline validates pull requests, plans the affected stacks and applies changes after approval and merge.
 
 ## Repository layout
 
@@ -34,32 +34,32 @@ flows/
 azure-pipelines.yml
 ```
 
-Environments `dev`, `test` and `prod` map to the Genesys Cloud dev, test and prod orgs. Changes under `config/<env>/` only affect that environment. Shared `flows/` changes affect every environment whose flow metadata references them, and an `azure-pipelines.yml` change plans every stack.
+The `dev`, `test` and `prod` directories match the three Genesys Cloud orgs. Changes under `config/<env>/` only affect that environment. Shared `flows/` changes affect every environment whose flow metadata references them, and a change to `azure-pipelines.yml` plans every stack.
 
-## How to make a change
+## Making a change
 
-1. Create a branch and edit or add YAML files under `config/<env>/` (`dev`, `test` or `prod`).
-2. Use one YAML file per object. The filename without `.yaml` is the stable object slug.
-3. Open a pull request. The pipeline validates the changed YAML, runs Archy validation on changed flow YAML when available, and posts a redacted plan for each affected stack.
+1. Create a branch and edit or add YAML files under `config/<env>/` for `dev`, `test` or `prod`.
+2. Use one YAML file per object. The filename without `.yaml` is the object slug and should stay stable.
+3. Open a pull request. The pipeline validates the changed YAML, runs Archy validation on changed flow YAML when it is available, and posts a redacted plan for each affected stack.
 4. Ask a configuration owner to review the pull request.
-5. Merge to `main` after approval. The pipeline applies the affected stacks when apply is enabled and verifies each stack finishes with an empty plan.
-6. For data table rows, use the separate manual row pull or publish pipeline. Never put row snapshots in Git except sanitised non-prod seed files under `data/`.
+5. Merge to `main` after approval. The pipeline applies the affected stacks when apply is enabled and verifies that each stack finishes with an empty plan.
+6. For data table rows, use the separate manual pull or publish pipeline. Row snapshots should only be committed under `data/` as sanitised non-prod seed files.
 
-Removing an object can plan a delete. Divisions, roles, data table schemas, data table properties and flows fail plan with `prevent_destroy` until the platform team approves a migration. Ask the platform team before renaming a slug or moving an object between scopes.
+Removing an object can plan a delete. Divisions, roles, data table schemas, data table properties and flows fail the plan with `prevent_destroy` until the platform team approves a migration. Ask the platform team before renaming a slug or moving an object between scopes.
 
 ## YAML rules
 
-- Use names, slugs and substitution keys only. Never put Genesys Cloud GUIDs in YAML.
-- Values follow the schema for the target domain. Unknown fields fail validation before Terraform runs.
-- Defaults live in the platform modules. Include only values that differ from defaults.
-- Data table schemas belong under `data-tables/` and must include a property named `key` of type `string`. Properties are additive and cannot be removed from a schema once added.
-- Architect flow YAML lives once under `flows/<division>/<flow-slug>/flow.yaml`. Environment names and substitutions belong in `config/<env>/<division>/flows/<flow-slug>.yaml`.
-- Queue names are derived from `queue_name_prefix` in `config/<env>/settings.yaml` plus the queue `queue` value. Substitution values that match a queue slug resolve to the derived queue name, and values that match a data table slug resolve to the configured table name.
+- Use names, slugs and substitution keys only. Genesys Cloud GUIDs should never appear in YAML.
+- Values must match the schema for the target domain. Unknown fields fail validation before Terraform runs.
+- Defaults belong in the platform modules. Only include values that differ from the defaults.
+- Data table schemas belong under `data-tables/` and need a `key` property of type `string`. Properties can be added but not removed once a schema has been applied.
+- Architect flow YAML lives once under `flows/<division>/<flow-slug>/flow.yaml`. Environment-specific names and substitutions belong in `config/<env>/<division>/flows/<flow-slug>.yaml`.
+- Queue names come from `queue_name_prefix` in `config/<env>/settings.yaml` plus the queue `queue` value. Substitution values that match a queue slug resolve to the derived queue name, and values that match a data table slug resolve to the configured table name.
 - Use `division: home` or a division name.
 
 ## Examples
 
-The repository files are the canonical examples for settings, queues, locations, routing skills and wrap-up codes: `config/dev/settings.yaml`, `config/dev/home/routing-queues/support.yaml`, `config/dev/shared/locations/leeds.yaml`, `config/dev/shared/routing-skills/support.yaml` and `config/dev/shared/routing-wrapupcodes/resolved.yaml`.
+The files under `config/dev/` are the reference examples for settings, queues, locations, routing skills and wrap-up codes: `config/dev/settings.yaml`, `config/dev/home/routing-queues/support.yaml`, `config/dev/shared/locations/leeds.yaml`, `config/dev/shared/routing-skills/support.yaml` and `config/dev/shared/routing-wrapupcodes/resolved.yaml`.
 
 Division `config/dev/shared/divisions/emea.yaml`:
 
@@ -109,10 +109,9 @@ substitutions:
   DATA_TABLE_CUSTOMERS: customers
 ```
 
-## Workflow
+## Workflow notes
 
-- Nightly drift checks every stack and fails when a stack differs from YAML.
-- Data table row publish defaults to dry run with no prune. Prune requires explicit manual approval in the row pull or publish pipeline.
+Nightly drift checks every stack and fails when a stack differs from YAML. Data table row publish defaults to a dry run with no pruning, and pruning needs explicit manual approval in the row pull or publish pipeline.
 
 ## Support
 
