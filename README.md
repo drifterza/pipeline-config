@@ -38,6 +38,17 @@ The `dev`, `test` and `prod` directories match the three Genesys Cloud orgs. Cha
 
 ## Making a change
 
+```mermaid
+graph LR
+  edit["Edit YAML for dev, test or prod"] --> pr["Open pull request"]
+  pr --> check["Validate YAML and flows"]
+  check --> plan["Plan affected stacks"]
+  plan --> review["Review redacted plan"]
+  review --> merge["Merge to main"]
+  merge --> apply["Apply enabled environments"]
+  apply --> verify["Post-apply empty plan"]
+```
+
 1. Create a branch and edit or add YAML files under `config/<env>/` for `dev`, `test` or `prod`.
 2. Use one YAML file per object. The filename without `.yaml` is the object slug and should stay stable.
 3. Open a pull request. The pipeline validates the changed YAML, runs Archy validation on changed flow YAML when it is available, and posts a redacted plan for each affected stack.
