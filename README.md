@@ -36,6 +36,22 @@ azure-pipelines.yml
 
 The `dev`, `test` and `prod` directories match the three Genesys Cloud orgs. Changes under `config/<env>/` only affect that environment. Shared `flows/` changes affect every environment whose flow metadata references them, and a change to `azure-pipelines.yml` plans every stack.
 
+## Logical view
+
+```mermaid
+graph TB
+  devYaml["config/dev YAML"] --> pipeline["Config pipeline"]
+  testYaml["config/test YAML"] --> pipeline
+  prodYaml["config/prod YAML"] --> pipeline
+  flows["flows/ shared Archy YAML"] --> pipeline
+  pin["azure-pipelines.yml platform pin"] --> pipeline
+  pipeline -->|"dev"| devOrg["Genesys Cloud dev org"]
+  pipeline -->|"test"| testOrg["Genesys Cloud test org"]
+  pipeline -->|"prod"| prodOrg["Genesys Cloud prod org"]
+  data["data/ sanitised row snapshots"] --> rows["Row sync pipeline"]
+  rows --> selectedOrg["Selected Genesys Cloud org"]
+```
+
 ## Making a change
 
 ```mermaid
